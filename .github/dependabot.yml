@@ -1,0 +1,17 @@
+# Keeps the action versions current, here and in the workflow a generated project starts with.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /template/.github/workflows
+    schedule:
+      interval: weekly
+    # develop is where every commit lands; main moves only at a release.
+    target-branch: develop
+    # One request a week holding every bump, instead of one request an action.
+    groups:
+      actions:
+        patterns: [ "*" ]
+    commit-message:
+      prefix: ci
